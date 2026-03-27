@@ -1,0 +1,341 @@
+:root {
+    --bg-dark: #050510;
+    --cyber-cyan: #00f0ff;
+    --cyber-purple: #b026ff;
+    --cyber-pink: #ff0055;
+    --cyber-green: #39ff14;
+    --text-main: #e0e0ff;
+    --text-muted: #64748b;
+    --grid-color: rgba(0, 240, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 200vh;
+    z-index: -1;
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(30px) translateZ(-200px); }
+}
+
+/* Layout */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Cyber Panels */
+.cyber-panel {
+    background: rgba(5, 5, 16, 0.8);
+    border: 1px solid var(--cyber-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    position: relative;
+    border-radius: 2px;
+}
+
+/* Tech corners cut-out look (clip-path) */
+header.cyber-panel {
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    border-bottom: 3px solid var(--cyber-cyan);
+}
+
+/* Glitch Title */
+.header-glitch {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-shadow: 2px 0 var(--cyber-purple), -2px 0 var(--cyber-cyan);
+    position: relative;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--cyber-cyan);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* Video Section */
+.video-section {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+    border-top: 3px solid var(--cyber-purple);
+}
+
+.video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+    color: var(--cyber-cyan);
+}
+
+.video-header h2 {
+    font-size: 1.25rem;
+}
+
+/* Controls */
+.controls-panel {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.cyber-btn {
+    background: var(--cyber-cyan);
+    color: #000;
+    padding: 0.6rem 1.2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cyber-btn:hover {
+    box-shadow: 0 0 15px var(--cyber-cyan);
+    background: #fff;
+}
+
+.cyber-btn.outlined {
+    background: transparent;
+    color: var(--cyber-cyan);
+    border: 1px solid var(--cyber-cyan);
+}
+
+.cyber-btn.outlined:hover {
+    background: var(--cyber-cyan);
+    color: #000;
+}
+
+.hidden-input { display: none; }
+.status-msg { font-size: 0.9rem; margin-left: auto; color: var(--cyber-purple); }
+
+.cyber-badge {
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--cyber-cyan);
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--cyber-cyan);
+    text-shadow: 0 0 5px var(--cyber-cyan);
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--cyber-purple);
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
+}
+
+#video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: contrast(1.1) brightness(1.1);
+}
+
+/* Active Scanner Line */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--cyber-cyan);
+    box-shadow: 0 0 15px 3px var(--cyber-cyan);
+    opacity: 0.5;
+    animation: scan 4s linear infinite;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    50% { top: 100%; }
+    100% { top: 0; }
+}
+
+/* Threat Alert Overlay */
+#alert-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 85, 0.15);
+    box-shadow: inset 0 0 80px rgba(255, 0, 85, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#alert-overlay.hidden { display: none; }
+
+#alert-overlay h2 {
+    font-size: 3rem;
+    color: var(--cyber-pink);
+    text-shadow: 0 0 15px var(--cyber-pink);
+    animation: strobe 0.5s infinite;
+}
+
+#alert-overlay p {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    letter-spacing: 2px;
+}
+
+@keyframes strobe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Stats Section */
+.stats-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    border-left: 2px solid var(--cyber-cyan);
+}
+
+.stat-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    color: var(--cyber-purple);
+    border-bottom: 1px dashed rgba(176, 38, 255, 0.5);
+    padding-bottom: 0.5rem;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--cyber-cyan);
+}
+
+.status-indicator { display: flex; align-items: center; gap: 0.5rem; }
+.status-indicator.online { color: var(--cyber-green); text-shadow: 0 0 5px var(--cyber-green); }
+.status-indicator.error { color: var(--cyber-pink); text-shadow: 0 0 5px var(--cyber-pink); }
+
+.blinking-cursor {
+    width: 10px;
+    height: 15px;
+    background: var(--cyber-green);
+    animation: blink 1s step-end infinite;
+}
+.status-indicator.error .blinking-cursor { background: var(--cyber-pink); }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Objects List */
+.objects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.object-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem;
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    color: #fff;
+}
+
+.object-name { color: var(--cyber-cyan); }
+.object-count { color: var(--cyber-purple); font-weight: bold; }
+
+.placeholder-text {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+}
+
+/* Terminal Card */
+.terminal-card { border-left-color: var(--cyber-purple); flex-grow: 1; display: flex; flex-direction: column;}
+.terminal-card h3 { color: var(--cyber-pink); border-bottom-color: var(--cyber-pink); }
+.terminal-output {
+    background: rgba(0,0,0,0.8);
+    font-size: 0.85rem;
+    color: var(--cyber-green);
+    padding: 1rem;
+    border: 1px solid #111;
+    height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.terminal-output div { text-shadow: 0 0 2px var(--cyber-green); }
+.terminal-output .warn { color: var(--cyber-pink); text-shadow: 0 0 2px var(--cyber-pink); }
+.terminal-output .info { color: var(--cyber-cyan); text-shadow: 0 0 2px var(--cyber-cyan); }
+
+/* Scrollbar styling for terminal */
+.terminal-output::-webkit-scrollbar { width: 5px; }
+.terminal-output::-webkit-scrollbar-track { background: #000; }
+.terminal-output::-webkit-scrollbar-thumb { background: var(--cyber-green); }
+
+@media (max-width: 1024px) {
+    .dashboard { grid-template-columns: 1fr; }
+}

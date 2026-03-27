@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL-X | AI Core</title>
+    <!-- Tech Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <div class="container">
+        <header class="cyber-panel">
+            <div class="header-glitch" data-text="SENTINEL AI_CORE">SENTINEL AI_CORE</div>
+            <p class="subtitle">// Real-Time Threat & Object Tracking System v2.0</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Video Feed & Controls -->
+            <section class="video-section cyber-panel">
+                <div class="video-header">
+                    <h2><i class="fa-solid fa-satellite-dish"></i> SYS.VISUAL_FEED</h2>
+                    <span id="fps-badge" class="cyber-badge">SYNC: --</span>
+                </div>
+                
+                <div class="controls-panel">
+                    <button id="btn-webcam" class="cyber-btn"><i class="fa-solid fa-camera"></i> INIT WEBCAM</button>
+                    <div class="upload-group">
+                        <label for="video-upload" class="cyber-btn outlined"><i class="fa-solid fa-upload"></i> UPLOAD DATA</label>
+                        <input type="file" id="video-upload" accept=".mp4,.avi,.mkv,.mov" class="hidden-input">
+                    </div>
+                    <span id="upload-status" class="status-msg"></span>
+                </div>
+
+                <div class="video-wrapper">
+                    <div class="scanner-line"></div>
+                    <img id="video-stream" src="" alt="AWAITING VIDEO SOURCE INPUT...">
+                    <div id="alert-overlay" class="hidden">
+                        <h2><i class="fa-solid fa-skull"></i> THREAT DETECTED</h2>
+                        <p>UNAUTHORIZED ENTITY IN CLASSIFIED ZONE</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Statistics Panel -->
+            <section class="stats-section">
+                <!-- Status Card -->
+                <div class="stat-card cyber-panel">
+                    <h3><i class="fa-solid fa-microchip"></i> SYSTEM.STATE</h3>
+                    <div class="stat-row">
+                        <span>NETWORK:</span>
+                        <span id="system-status-indicator" class="status-indicator online">
+                            <span class="blinking-cursor"></span> <span id="system-status-text">INITIALIZING...</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Counts Card -->
+                <div class="stat-card cyber-panel counts-card">
+                    <h3><i class="fa-solid fa-crosshairs"></i> ACTIVE.TARGETS</h3>
+                    <div id="objects-list" class="objects-list">
+                        <div class="placeholder-text">NO TARGETS ACQUIRED</div>
+                    </div>
+                </div>
+
+                <!-- Terminal Card -->
+                <div class="stat-card cyber-panel terminal-card">
+                    <h3><i class="fa-solid fa-terminal"></i> EVENT.LOG</h3>
+                    <div id="terminal-output" class="terminal-output">
+                        <div>> SYSTEM ALIVE.</div>
+                        <div>> WAITING FOR INPUT STREAM...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
